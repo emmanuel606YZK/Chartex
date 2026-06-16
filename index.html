@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CHARTEX — your trades, on record</title>
+  <meta name="description" content="A trading journal that talks back. Log trades, track emotions and strategies, and get told exactly what to improve.">
+  <meta name="theme-color" content="#0D1015">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    html, body { margin: 0; padding: 0; background: #0D1015; }
+    #boot { color: #8B95A5; font-family: system-ui, sans-serif; text-align: center; padding-top: 40vh; font-size: 14px; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-is/18.3.1/umd/react-is.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/recharts/3.2.1/Recharts.min.js"></script>
+  <script>
+    // storage shim: same API the app expects, backed by this device's local storage
+    window.storage = {
+      async get(key) {
+        const v = localStorage.getItem("chartex:" + key);
+        return v === null ? null : { key, value: v };
+      },
+      async set(key, value) {
+        localStorage.setItem("chartex:" + key, value);
+        return { key, value };
+      },
+      async delete(key) {
+        localStorage.removeItem("chartex:" + key);
+        return { key, deleted: true };
+      },
+    };
+    // register service worker for installability
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  </script>
+</head>
+<body>
+  <div id="root"><div id="boot">Loading CHARTEX…</div></div>
+  <script src="app.js"></script>
+</body>
+</html>
